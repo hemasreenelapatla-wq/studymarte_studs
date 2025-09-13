@@ -1,0 +1,29 @@
+import os
+import shutil
+
+UPLOAD_DIR = "data/uploads"
+
+def save_uploaded_files(uploaded_files):
+    """Save uploaded PDFs to data/uploads directory."""
+    os.makedirs(UPLOAD_DIR, exist_ok=True)
+    saved_files = []
+
+    for uploaded_file in uploaded_files:
+        file_path = os.path.join(UPLOAD_DIR, uploaded_file.name)
+        with open(file_path, "wb") as f:
+            shutil.copyfileobj(uploaded_file, f)
+        saved_files.append(file_path)
+
+    return saved_files
+
+def list_uploaded_files():
+    """List all files in data/uploads."""
+    if not os.path.exists(UPLOAD_DIR):
+        return []
+    return [os.path.join(UPLOAD_DIR, f) for f in os.listdir(UPLOAD_DIR)]
+
+def clear_uploads():
+    """Remove all uploaded files."""
+    if os.path.exists(UPLOAD_DIR):
+        shutil.rmtree(UPLOAD_DIR)
+        os.makedirs(UPLOAD_DIR, exist_ok=True)

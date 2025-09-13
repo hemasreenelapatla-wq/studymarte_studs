@@ -1,0 +1,36 @@
+import os
+import pickle
+import faiss
+
+INDEX_DIR = "data/index"
+
+def save_index(faiss_index, chunks, index_name="studymate"):
+    """Save FAISS index and chunks into data/index directory."""
+    os.makedirs(INDEX_DIR, exist_ok=True)
+
+    # Save FAISS index
+    faiss.write_index(faiss_index, os.path.join(INDEX_DIR, f"{index_name}.faiss"))
+
+    # Save chunks (metadata)
+    with open(os.path.join(INDEX_DIR, f"{index_name}_chunks.pkl"), "wb") as f:
+        pickle.dump(chunks, f)
+
+def load_index(index_name="studymate"):
+    """Load FAISS index and chunks if available."""
+    faiss_path = os.path.join(INDEX_DIR, f"{index_name}.faiss")
+    chunks_path = os.path.join(INDEX_DIR, f"{index_name}_chunks.pkl")
+
+    if not os.path.exists(faiss_path) or not os.path.exists(chunks_path):
+        return None, None
+
+    index = faiss.read_index(faiss_path)
+    with open(chunks_path, "rb") as f:
+        chunks = pickle.load(f)
+
+    return index, chunks
+
+def clear_index():
+    """Remove saved index and chunks."""
+    if os.path.exists(INDEX_DIR):
+        for f in os.listdir(INDEX_DIR):
+            os.remove(os.path.join(INDEX_DIR, f))

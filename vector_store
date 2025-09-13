@@ -1,0 +1,13 @@
+from .pdf_processor import extract_text
+from .vector_store import create_index
+from .llm_engine import query_llm
+
+def answer_question(pdf_file, question):
+    """
+    Full pipeline: extract PDF text → embeddings → query LLM.
+    """
+    text = extract_text(pdf_file)
+    # For simplicity, just send the combined text + question to Granite
+    prompt = f"{text}\nQuestion: {question}"
+    answer = query_llm(prompt)
+    return answer

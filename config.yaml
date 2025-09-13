@@ -1,0 +1,21 @@
+import yaml
+import os
+
+# Base directory of the project (parent of "config/")
+BASE_DIR = os.path.dirname(os.path.dirname(_file_))
+
+def load_config(path=None):
+    """
+    Loads YAML configuration file into a Python dictionary.
+    Default: config/config.yaml
+    """
+    config_path = path or os.path.join(os.path.dirname(_file_), 'config.yaml')
+    with open(config_path, 'r') as f:
+        return yaml.safe_load(f)
+
+# Load config at import time
+CONFIG = load_config()
+
+# Example accessors
+APP_NAME = CONFIG['app'].get('name', 'StudyMate')
+APP_VERSION = CONFIG['app'].get('version', '0.1')
